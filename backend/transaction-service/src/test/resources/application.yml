@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:txndb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+nexus:
+  jwt:
+    secret: TkVYVVNfQkFOS19DTE9VRF9KV1RfU0VDUkVUXzIwMjZfU0VSVklDRVNfS1k=
+  services:
+    account-url: http://account-service:8082

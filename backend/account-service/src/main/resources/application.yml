@@ -1,0 +1,28 @@
+server:
+  port: ${PORT:8082}
+
+spring:
+  application:
+    name: account-service
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+nexus:
+  jwt:
+    secret: ${JWT_SECRET:TkVYVVNfQkFOS19DTE9VRF9KV1RfU0VDUkVUXzIwMjZfU0VSVklDRVNfS1k=}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

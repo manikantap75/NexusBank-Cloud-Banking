@@ -1,0 +1,35 @@
+server:
+  port: ${PORT:8081}
+
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+nexus:
+  jwt:
+    secret: ${JWT_SECRET:TkVYVVNfQkFOS19DTE9VRF9KV1RfU0VDUkVUXzIwMjZfU0VSVklDRVNfS1k=}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  services:
+    account-url: ${ACCOUNT_SERVICE_URL:http://account-service:8082}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

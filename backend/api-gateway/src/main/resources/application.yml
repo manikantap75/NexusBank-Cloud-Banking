@@ -1,0 +1,42 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: ${CORS_ALLOWED_ORIGINS:*}
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+      routes:
+        - id: auth-service
+          uri: ${AUTH_SERVICE_URL:http://auth-service:8081}
+          predicates:
+            - Path=/api/auth/**
+
+        - id: account-service
+          uri: ${ACCOUNT_SERVICE_URL:http://account-service:8082}
+          predicates:
+            - Path=/api/accounts/**,/api/management/**,/api/loans/**
+
+        - id: transaction-service
+          uri: ${TRANSACTION_SERVICE_URL:http://transaction-service:8083}
+          predicates:
+            - Path=/api/transactions/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
