@@ -1,13 +1,23 @@
 {
   "name": "NexusBank Cloud Microservices",
-  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
   "features": {
-    "ghcr.io/devcontainers/features/node:1": { "version": "20" },
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "17",
+      "installMaven": true
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    }
   },
   "forwardPorts": [4200, 8080],
   "portsAttributes": {
-    "4200": { "label": "NexusBank Angular UI", "onAutoForward": "openBrowser" },
-    "8080": { "label": "Spring Cloud API Gateway" }
+    "4200": {
+      "label": "NexusBank Angular UI",
+      "onAutoForward": "openBrowser"
+    },
+    "8080": {
+      "label": "Spring Cloud API Gateway"
+    }
   }
 }
