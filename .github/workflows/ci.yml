@@ -18,7 +18,7 @@ jobs:
           cache: 'maven'
       - name: Run Maven Tests (All Microservices)
         working-directory: backend
-        run: mvn test -B
+        run: mvn test -B -Dsurefire.useFile=false
 
   frontend-build:
     runs-on: ubuntu-latest
